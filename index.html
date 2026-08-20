@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsenal FC 2026/27 Predictions</title>
+    <style>
+        :root {
+            --primary: #EF0107;
+            --secondary: #023474;
+            --accent: #9C824A;
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --card-bg: #f5f5f5;
+            --border: #e0e0e0;
+            --success: #00c851;
+            --warning: #ffbb33;
+        }
+
+        [data-theme="dark"] {
+            --bg: #121212;
+            --text: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --border: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .auth-container {
+            max-width: 400px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .match-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .match-date {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .match-teams {
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .score-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .score-input {
+            width: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .goal-scorer-select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .leaderboard-table th, .leaderboard-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .leaderboard-table th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .leaderboard-table tr:hover {
+            background: rgba(239, 1, 7, 0.1);
+        }
+
+        .rank-1 { background: #FFD700; color: #000; }
+        .rank-2 { background: #C0C0C0; color: #000; }
+        .rank-3 { background: #CD7F32; color: #000; }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.25rem;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .notification-btn {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .user-info {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--card-bg);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: none;
+        }
+
+        .user-info.show {
+            display: block;
+        }
+
+        .share-btn {
+            background: #1DA1F2;
+            margin-top: 0.5rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background: rgba(0, 200, 81, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .alert-error {
+            background: rgba(239, 1, 7, 0.1);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            margin-top: 0.5rem;
+            width: auto;
+        }
+
+        .logout-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.75rem;
+            }
+
+            .matches-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .user-info, .notification-btn {
+                position: static;
+                margin-bottom: 1rem;
+            }
+
+            .theme-toggle {
+                position: static;
+                float: right;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">🌓</button>
+    <button class="notification-btn" onclick="enableNotifications()" title="Enable Push Notifications">🔔 Enable Notifications</button>
+    
+    <div class="user-info" id="userInfo">
+        <span id="userEmail"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <header>
+        <div class="container">
+            <h1>⚽ Arsenal FC 2026/27 Predictions</h1>
+            <p>Predict scores & first goal scorers for all matches</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="nav-tabs">
+            <div class="nav-tab active" onclick="showSection('matches')">📅 Matches</div>
+            <div class="nav-tab" onclick="showSection('leaderboard')">🏆 Leaderboard</div>
+            <div class="nav-tab" onclick="showSection('stats')">📊 Historical Stats</div>
+        </nav>
+
+        <div id="authSection" class="auth-container">
+            <h2 style="text-align: center; margin-bottom: 1.5rem; color: var(--primary);">Sign In / Register</h2>
+            <div id="authMessage"></div>
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div class="form-group">
+                    <label for="email">Email (Username)</label>
+                    <input type="email" id="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn">Sign In</button>
+                <button type="button" class="btn btn-secondary" style="margin-top: 0.5rem;" onclick="toggleAuthMode()">Create Account</button>
+            </form>
+        </div>
+
+        <div id="matchesSection" class="section">
+            <h2 style="color: var(--primary); margin-bottom: 1rem;">All Arsenal Matches 2026/27</h2>
+            <div class="matches-grid" id="matchesGrid"></div>
+        </div>
+
+        <div id="leaderboardSection" class="section">
+            <h2 style="color: var(--primary); margin-bottom: 1rem;">Global Leaderboard</h2>
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th>Correct Scores</th>
+                        <th>Correct Scorers</th>
+                        <th>Total Points</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody"></tbody>
+            </table>
+        </div>
+
+        <div id="statsSection" class="section">
+            <h2 style="color: var(--primary); margin-bottom: 1rem;">Historical Statistics</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>🎯 Top Goal Scorers (Predicted)</h3>
+                    <div id="topScorersStats"></div>
+                </div>
+                <div class="stat-card">
+                    <h3>📈 Most Accurate Predictors</h3>
+                    <div id="accuratePredictors"></div>
+                </div>
+                <div class="stat-card">
+                    <h3>⚽ Average Goals per Match</h3>
+                    <div id="avgGoalsStats"></div>
+                </div>
+                <div class="stat-card">
+                    <h3>🏠 Home vs Away Performance</h3>
+                    <div id="homeAwayStats"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const arsenalPlayers = [
+            "Ben White", "Bukayo Saka", "Bruno Guimarães", "Christos Tzolis", 
+            "Cristhian Mosquera", "David Raya", "Declan Rice", "Eberechi Eze", 
+            "Ethan Nwaneri", "Fábio Vieira", "Gabriel Jesus", "Gabriel Magalhães", 
+            "Gabriel Martinelli", "Illan Meslier", "Jurriën Timber", "Kai Havertz", 
+            "Kepa Arrizabalaga", "Martin Ødegaard", "Martín Zubimendi", "Max Dowman", 
+            "Mikel Merino", "Myles Lewis-Skelly", "Noni Madueke", "Piero Hincapié", 
+            "Reiss Nelson", "Riccardo Calafiori", "Tommy Setford", "Viktor Gyökeres", 
+            "William Saliba"
+        ];
+
+        const fixtures = [
+            { id: 1, date: "2026-08-21", opponent: "Coventry City", home: true, competition: "Premier League" },
+            { id: 2, date: "2026-08-29", opponent: "Aston Villa", home: false, competition: "Premier League" },
+            { id: 3, date: "2026-09-05", opponent: "Chelsea", home: true, competition: "Premier League" },
+            { id: 4, date: "2026-09-12", opponent: "Sunderland", home: false, competition: "Premier League" },
+            { id: 5, date: "2026-09-19", opponent: "Brighton & Hove Albion", home: false, competition: "Premier League" },
+            { id: 6, date: "2026-10-10", opponent: "Leeds United", home: true, competition: "Premier League" },
+            { id: 7, date: "2026-10-17", opponent: "Nottingham Forest", home: false, competition: "Premier League" },
+            { id: 8, date: "2026-10-24", opponent: "Everton", home: true, competition: "Premier League" },
+            { id: 9, date: "2026-10-31", opponent: "Liverpool", home: false, competition: "Premier League" },
+            { id: 10, date: "2026-11-07", opponent: "Hull City", home: true, competition: "Premier League" },
+            { id: 11, date: "2026-11-21", opponent: "Newcastle United", home: false, competition: "Premier League" },
+            { id: 12, date: "2026-11-28", opponent: "Manchester City", home: true, competition: "Premier League" },
+            { id: 13, date: "2026-12-02", opponent: "Brentford", home: false, competition: "Premier League" },
+            { id: 14, date: "2026-12-05", opponent: "Tottenham Hotspur", home: false, competition: "Premier League" },
+            { id: 15, date: "2026-12-12", opponent: "Bournemouth", home: true, competition: "Premier League" },
+            { id: 16, date: "2026-12-19", opponent: "Manchester United", home: true, competition: "Premier League" },
+            { id: 17, date: "2026-12-26", opponent: "Crystal Palace", home: false, competition: "Premier League" },
+            { id: 18, date: "2026-12-30", opponent: "Fulham", home: false, competition: "Premier League" },
+            { id: 19, date: "2027-01-02", opponent: "Ipswich Town", home: true, competition: "Premier League" },
+            { id: 20, date: "2027-01-06", opponent: "Brentford", home: true, competition: "Premier League" },
+            { id: 21, date: "2027-01-16", opponent: "Hull City", home: false, competition: "Premier League" },
+            { id: 22, date: "2027-01-23", opponent: "Newcastle United", home: true, competition: "Premier League" },
+            { id: 23, date: "2027-01-30", opponent: "Manchester City", home: false, competition: "Premier League" },
+            { id: 24, date: "2027-02-06", opponent: "Liverpool", home: true, competition: "Premier League" },
+            { id: 25, date: "2027-02-10", opponent: "Ipswich Town", home: false, competition: "Premier League" },
+            { id: 26, date: "2027-02-20", opponent: "Fulham", home: true, competition: "Premier League" },
+            { id: 27, date: "2027-02-27", opponent: "Manchester United", home: false, competition: "Premier League" },
+            { id: 28, date: "2027-03-03", opponent: "Crystal Palace", home: true, competition: "Premier League" },
+            { id: 29, date: "2027-03-13", opponent: "Chelsea", home: false, competition: "Premier League" },
+            { id: 30, date: "2027-03-20", opponent: "Sunderland", home: true, competition: "Premier League" },
+            { id: 31, date: "2027-04-10", opponent: "Coventry City", home: false, competition: "Premier League" },
+            { id: 32, date: "2027-04-17", opponent: "Aston Villa", home: true, competition: "Premier League" },
+            { id: 33, date: "2027-04-24", opponent: "Bournemouth", home: false, competition: "Premier League" },
+            { id: 34, date: "2027-05-01", opponent: "Tottenham Hotspur", home: true, competition: "Premier League" },
+            { id: 35, date: "2027-05-08", opponent: "Leeds United", home: false, competition: "Premier League" },
+            { id: 36, date: "2027-05-15", opponent: "Nottingham Forest", home: true, competition: "Premier League" },
+            { id: 37, date: "2027-05-23", opponent: "Everton", home: false, competition: "Premier League" },
+            { id: 38, date: "2027-05-30", opponent: "Brighton & Hove Albion", home: true, competition: "Premier League" }
+        ];
+
+        let currentUser = null;
+        let isLoginMode = true;
+        let users = JSON.parse(localStorage.getItem('arsenalUsers')) || [];
+        let predictions = JSON.parse(localStorage.getItem('arsenalPredictions')) || {};
+        let leaderboard = JSON.parse(localStorage.getItem('arsenalLeaderboard')) || [];
+
+        function init() {
+            const savedUser = localStorage.getItem('arsenalCurrentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showUserInfo();
+            }
+            renderMatches();
+            updateLeaderboard();
+            updateStats();
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            document.documentElement.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+            localStorage.setItem('arsenalTheme', current === 'dark' ? 'light' : 'dark');
+        }
+
+        function enableNotifications() {
+            if ('Notification' in window) {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        new Notification('Arsenal Predictions', {
+                            body: 'Notifications enabled! You\'ll get match alerts.',
+                            icon: '⚽'
+                        });
+                        localStorage.setItem('arsenalNotifications', 'enabled');
+                    }
+                });
+            } else {
+                alert('Notifications not supported in this browser');
+            }
+        }
+
+        function showUserInfo() {
+            document.getElementById('userInfo').classList.add('show');
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('authSection').style.display = 'none';
+        }
+
+        function handleAuth(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('authMessage');
+
+            if (isLoginMode) {
+                const user = users.find(u => u.email === email && u.password === password);
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('arsenalCurrentUser', JSON.stringify(user));
+                    showUserInfo();
+                    messageDiv.innerHTML = '<div class="alert alert-success">Login successful!</div>';
+                } else {
+                    messageDiv.innerHTML = '<div class="alert alert-error">Invalid credentials</div>';
+                }
+            } else {
+                if (users.find(u => u.email === email)) {
+                    messageDiv.innerHTML = '<div class="alert alert-error">Email already registered</div>';
+                    return;
+                }
+                const newUser = { email, password, predictions: {}, points: 0 };
+                users.push(newUser);
+                localStorage.setItem('arsenalUsers', JSON.stringify(users));
+                currentUser = newUser;
+                localStorage.setItem('arsenalCurrentUser', JSON.stringify(newUser));
+                showUserInfo();
+                messageDiv.innerHTML = '<div class="alert alert-success">Account created!</div>';
+            }
+        }
+
+        function toggleAuthMode() {
+            isLoginMode = !isLoginMode;
+            document.querySelector('#authForm button[type="submit"]').textContent = isLoginMode ? 'Sign In' : 'Register';
+            document.querySelector('#authForm button[type="button"]').textContent = isLoginMode ? 'Create Account' : 'Have an account?';
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('arsenalCurrentUser');
+            document.getElementById('userInfo').classList.remove('show');
+            document.getElementById('authSection').style.display = 'block';
+            document.getElementById('authForm').reset();
+        }
+
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(section + 'Section').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function renderMatches() {
+            const grid = document.getElementById('matchesGrid');
+            grid.innerHTML = '';
+
+            fixtures.forEach(match => {
+                const userPred = predictions[`${currentUser?.email || 'guest'}_${match.id}`];
+                const card = document.createElement('div');
+                card.className = 'match-card';
+                card.innerHTML = `
+                    <div class="match-header">
+                        <span class="match-date">${new Date(match.date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
+                        <span style="font-size: 0.85rem; color: var(--secondary);">${match.competition}</span>
+                    </div>
+                    <div class="match-teams">
+                        ${match.home ? 'Arsenal' : match.opponent} vs ${match.home ? match.opponent : 'Arsenal'}
+                    </div>
+                    <div class="score-inputs">
+                        <input type="number" class="score-input" id="home_${match.id}" min="0" max="20" value="${userPred?.homeScore || ''}" placeholder="0">
+                        <span style="font-size: 1.5rem;">-</span>
+                        <input type="number" class="score-input" id="away_${match.id}" min="0" max="20" value="${userPred?.awayScore || ''}" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label>First Arsenal Goal Scorer:</label>
+                        <select class="goal-scorer-select" id="scorer_${match.id}">
+                            <option value="">Select player...</option>
+                            ${arsenalPlayers.map(p => `<option value="${p}" ${userPred?.scorer === p ? 'selected' : ''}>${p}</option>`).join('')}
+                        </select>
+                    </div>
+                    <button class="btn" onclick="savePrediction(${match.id}, '${match.opponent}')">Save Prediction</button>
+                    <button class="btn share-btn" onclick="shareToTwitter(${match.id}, '${match.opponent}')">Share on Twitter</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function savePrediction(matchId, opponent) {
+            if (!currentUser) {
+                alert('Please sign in to save predictions');
+                return;
+            }
+
+            const homeScore = document.getElementById(`home_${matchId}`).value;
+            const awayScore = document.getElementById(`away_${matchId}`).value;
+            const scorer = document.getElementById(`scorer_${matchId}`).value;
+
+            if (homeScore === '' || awayScore === '') {
+                alert('Please enter both scores');
+                return;
+            }
+
+            const key = `${currentUser.email}_${matchId}`;
+            predictions[key] = {
+                homeScore: parseInt(homeScore),
+                awayScore: parseInt(awayScore),
+                scorer: scorer,
+                matchId: matchId,
+                opponent: opponent,
+                date: new Date().toISOString()
+            };
+
+            localStorage.setItem('arsenalPredictions', JSON.stringify(predictions));
+            alert('Prediction saved! ⚽');
+            updateLeaderboard();
+        }
+
+        function shareToTwitter(matchId, opponent) {
+            const pred = predictions[`${currentUser?.email || 'guest'}_${matchId}`];
+            if (!pred) {
+                alert('Save your prediction first!');
+                return;
+            }
+
+            const text = `I'm predicting Arsenal ${pred.homeScore}-${pred.awayScore} vs ${opponent}${pred.scorer ? ` with ${pred.scorer} scoring first!` : ''} #Arsenal #COYG #PremierLeague`;
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        function updateLeaderboard() {
+            const tbody = document.getElementById('leaderboardBody');
+            const scores = {};
+
+            Object.keys(predictions).forEach(key => {
+                const pred = predictions[key];
+                if (pred.actualScore !== undefined) {
+                    const email = key.split('_')[0];
+                    if (!scores[email]) scores[email] = { email, correctScores: 0, correctScorers: 0, points: 0 };
+                    
+                    if (pred.homeScore === pred.actualHome && pred.awayScore === pred.actualAway) {
+                        scores[email].correctScores++;
+                        scores[email].points += 3;
+                    }
+                    if (pred.scorer === pred.actualScorer) {
+                        scores[email].correctScorers++;
+                        scores[email].points += 2;
+                    }
+                }
+            });
+
+            const sorted = Object.values(scores).sort((a, b) => b.points - a.points);
+            
+            tbody.innerHTML = sorted.map((user, i) => `
+                <tr class="${i < 3 ? `rank-${i + 1}` : ''}">
+                    <td>${i + 1}</td>
+                    <td>${user.email}</td>
+                    <td>${user.correctScores}</td>
+                    <td>${user.correctScorers}</td>
+                    <td><strong>${user.points}</strong></td>
+                </tr>
+            `).join('');
+
+            if (sorted.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 2rem;">No predictions yet. Be the first!</td></tr>';
+            }
+        }
+
+        function updateStats() {
+            const scorerCounts = {};
+            let totalGoals = 0;
+            let matchCount = 0;
+            let homeWins = 0, awayWins = 0, draws = 0;
+
+            Object.values(predictions).forEach(pred => {
+                if (pred.actualScore !== undefined) {
+                    if (pred.scorer) scorerCounts[pred.scorer] = (scorerCounts[pred.scorer] || 0) + 1;
+                    totalGoals += pred.actualHome + pred.actualAway;
+                    matchCount++;
+                    if (pred.actualHome > pred.actualAway) homeWins++;
+                    else if (pred.actualAway > pred.actualHome) awayWins++;
+                    else draws++;
+                }
+            });
+
+            document.getElementById('topScorersStats').innerHTML = Object.entries(scorerCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5)
+                .map(([player, count]) => `<div style="padding: 0.5rem 0; border-bottom: 1px solid var(--border);">${player}: ${count} predictions</div>`)
+                .join('') || '<p>No data yet</p>';
+
+            document.getElementById('avgGoalsStats').innerHTML = matchCount > 0 
+                ? `<div style="font-size: 2rem; font-weight: 700; color: var(--primary);">${(totalGoals / matchCount).toFixed(2)}</div>
+                   <div>Average goals per match</div>` 
+                : '<p>No completed matches</p>';
+
+            document.getElementById('homeAwayStats').innerHTML = matchCount > 0
+                ? `<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; text-align: center;">
+                    <div style="padding: 1rem; background: var(--primary); color: white; border-radius: 8px;">
+                        <div style="font-size: 1.5rem; font-weight: 700;">${homeWins}</div>
+                        <div>Home Wins</div>
+                    </div>
+                    <div style="padding: 1rem; background: var(--secondary); color: white; border-radius: 8px;">
+                        <div style="font-size: 1.5rem; font-weight: 700;">${draws}</div>
+                        <div>Draws</div>
+                    </div>
+                    <div style="padding: 1rem; background: var(--accent); color: white; border-radius: 8px;">
+                        <div style="font-size: 1.5rem; font-weight: 700;">${awayWins}</div>
+                        <div>Away Wins</div>
+                    </div>
+                </div>`
+                : '<p>No completed matches</p>';
+
+            document.getElementById('accuratePredictors').innerHTML = '<p>Stats will appear after matches are completed</p>';
+        }
+
+        if (localStorage.getItem('arsenalTheme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+
+        init();
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').then(reg => {
+                console.log('SW registered:', reg);
+            });
+        }
+    </script>
+</body>
+</html>
